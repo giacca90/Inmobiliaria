@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://merce-estades.example/sitemap-index.xml

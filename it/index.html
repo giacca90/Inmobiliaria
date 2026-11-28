@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="it"><head><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><meta name="description" content="Tre alloggi di carattere tra il Mediterraneo della Costa Brava e i paesaggi della Cerdanya."><meta name="theme-color" content="#f7f4ed"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="canonical" href="https://merce-estades.example/it/"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" hreflang="es" href="https://merce-estades.example/"><link rel="alternate" hreflang="ca" href="https://merce-estades.example/ca/"><link rel="alternate" hreflang="en" href="https://merce-estades.example/en/"><link rel="alternate" hreflang="fr" href="https://merce-estades.example/fr/"><link rel="alternate" hreflang="it" href="https://merce-estades.example/it/"><link rel="alternate" hreflang="de" href="https://merce-estades.example/de/"><link rel="alternate" hreflang="nl" href="https://merce-estades.example/nl/"><link rel="alternate" hreflang="ru" href="https://merce-estades.example/ru/"><link rel="alternate" hreflang="x-default" href="https://merce-estades.example/"><meta property="og:type" content="website"><meta property="og:site_name" content="Estades Merce"><meta property="og:title" content="Tra mare e montagna, a modo tuo | Estades Merce"><meta property="og:description" content="Tre alloggi di carattere tra il Mediterraneo della Costa Brava e i paesaggi della Cerdanya."><meta property="og:url" content="https://merce-estades.example/it/"><meta property="og:image" content="https://merce-estades.example/images/social-agency.jpg"><meta property="og:image:secure_url" content="https://merce-estades.example/images/social-agency.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Vista sulla costa e spazi esterni di Villa Cala del Rey, Sa Riera"><meta property="og:locale" content="it_IT"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tra mare e montagna, a modo tuo | Estades Merce"><meta name="twitter:description" content="Tre alloggi di carattere tra il Mediterraneo della Costa Brava e i paesaggi della Cerdanya."><meta name="twitter:image" content="https://merce-estades.example/images/social-agency.jpg"><meta name="twitter:image:alt" content="Vista sulla costa e spazi esterni di Villa Cala del Rey, Sa Riera"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Estades Merce","url":"https://merce-estades.example/it/","telephone":"+34619089643","image":["https://merce-estades.example/images/apartamento-playa-pals-01.webp","https://merce-estades.example/images/chalet-tartera-das-01.webp","https://merce-estades.example/images/villa-cala-del-rey-01.webp"],"containsPlace":[{"@type":"VacationRental","name":"Appartamento vicino alla spiaggia di Pals","url":"https://merce-estades.example/it/apartamento-playa-pals/","image":"https://merce-estades.example/images/apartamento-playa-pals-01.webp","address":{"@type":"PostalAddress","addressLocality":"Pals","addressCountry":"ES"},"occupancy":{"@type":"QuantitativeValue","maxValue":4}},{"@type":"VacationRental","name":"Chalet vacanze a Tartera, Das","url":"https://merce-estades.example/it/chalet-tartera-das/","image":"https://merce-estades.example/images/chalet-tartera-das-01.webp","address":{"@type":"PostalAddress","addressLocality":"Das, Cerdanya","addressCountry":"ES"},"occupancy":{"@type":"QuantitativeValue","maxValue":10}},{"@type":"VacationRental","name":"Villa Cala del Rey","url":"https://merce-estades.example/it/villa-cala-del-rey/","image":"https://merce-estades.example/images/villa-cala-del-rey-01.webp","address":{"@type":"PostalAddress","addressLocality":"Sa Riera, Begur","addressCountry":"ES"},"occupancy":{"@type":"QuantitativeValue","maxValue":10}}]}</script><title>Tra mare e montagna, a modo tuo | Estades Merce</title><script>
+			(() => {
+				const storageKey = 'estades-merce-theme';
+				const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
+
+				const getSavedTheme = () => {
+					try {
+						const savedTheme = localStorage.getItem(storageKey);
+						return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null;
+					} catch (error) {
+						console.error('Unable to read the saved color theme.', error);
+						return null;
+					}
+				};
+
+				const applyTheme = (theme) => {
+					const root = document.documentElement;
+					root.dataset.theme = theme;
+					document.querySelector('meta[name="theme-color"]')?.setAttribute(
+						'content',
+						theme === 'dark' ? '#171e1b' : '#f7f4ed',
+					);
+
+					const toggle = document.querySelector('[data-theme-toggle]');
+					if (toggle) {
+						const label = theme === 'dark'
+							? toggle.dataset.labelLight
+							: toggle.dataset.labelDark;
+						if (label) {
+							toggle.setAttribute('aria-label', label);
+							toggle.title = label;
+						}
+					}
+				};
+
+				const applyPreferredTheme = () => {
+					applyTheme(getSavedTheme() ?? (systemPreference.matches ? 'dark' : 'light'));
+				};
+
+				applyPreferredTheme();
+				document.addEventListener('astro:after-swap', applyPreferredTheme);
+
+				document.addEventListener('click', (event) => {
+					if (!(event.target instanceof Element)) return;
+
+					const languageTrigger = event.target.closest('[data-language-curtain-open]');
+					if (languageTrigger) {
+						const curtain = document.querySelector('[data-language-curtain]');
+						if (curtain instanceof HTMLDialogElement && !curtain.open) curtain.showModal();
+						return;
+					}
+
+					const languageLink = event.target.closest('[data-language-curtain-link]');
+					if (languageLink) {
+						const curtain = document.querySelector('[data-language-curtain]');
+						if (curtain instanceof HTMLDialogElement && curtain.open) curtain.close();
+						return;
+					}
+
+					const curtain = event.target.closest('[data-language-curtain]');
+					if (curtain instanceof HTMLDialogElement && event.target === curtain) {
+						curtain.close();
+						return;
+					}
+
+					const toggle = event.target.closest('[data-theme-toggle]');
+					if (!toggle) return;
+
+					const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+					applyTheme(nextTheme);
+					try {
+						localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {
+						console.error('Unable to save the selected color theme.', error);
+					}
+				});
+
+				systemPreference.addEventListener('change', (event) => {
+					if (!getSavedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+				});
+			})();
+		</script><link rel="stylesheet" href="/_astro/SiteLayout.qVmlEmaW.css"><style>[data-astro-transition-scope="astro-qn7c7q6j-1"] { view-transition-name: property-image-apartamento-playa-pals; }@layer astro { ::view-transition-old(property-image-apartamento-playa-pals) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(property-image-apartamento-playa-pals) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(property-image-apartamento-playa-pals) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(property-image-apartamento-playa-pals) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-qn7c7q6j-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-qn7c7q6j-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-qn7c7q6j-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-qn7c7q6j-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-qn7c7q6j-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-qn7c7q6j-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-qn7c7q6j-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-qn7c7q6j-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-qn7c7q6j-2"] { view-transition-name: property-image-chalet-tartera-das; }@layer astro { ::view-transition-old(property-image-chalet-tartera-das) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(property-image-chalet-tartera-das) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(property-image-chalet-tartera-das) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(property-image-chalet-tartera-das) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-qn7c7q6j-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-qn7c7q6j-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-qn7c7q6j-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-qn7c7q6j-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-qn7c7q6j-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-qn7c7q6j-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-qn7c7q6j-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-qn7c7q6j-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-qn7c7q6j-3"] { view-transition-name: property-image-villa-cala-del-rey; }@layer astro { ::view-transition-old(property-image-villa-cala-del-rey) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(property-image-villa-cala-del-rey) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(property-image-villa-cala-del-rey) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(property-image-villa-cala-del-rey) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-qn7c7q6j-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-qn7c7q6j-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-qn7c7q6j-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-qn7c7q6j-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-qn7c7q6j-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-qn7c7q6j-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-qn7c7q6j-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-qn7c7q6j-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-vvmeq654-4"] { view-transition-name: astro-vvmeq654-4; }@layer astro { ::view-transition-old(astro-vvmeq654-4) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-vvmeq654-4) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-vvmeq654-4) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-vvmeq654-4) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-vvmeq654-4"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-vvmeq654-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-vvmeq654-4"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-vvmeq654-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-vvmeq654-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-vvmeq654-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-vvmeq654-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-vvmeq654-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">Vai al contenuto</a><div class="site-shell"><header class="topbar"><a class="brand" href="/it/" aria-label="Estades Merce — Home"><svg aria-hidden="true" viewBox="0 0 42 42"><path d="M5 34V20a16 16 0 0 1 32 0v14M13 34V21a8 8 0 0 1 16 0v13M2 34h38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path></svg><span>Estades Merce</span></a><nav class="nav-links" aria-label="Navigazione principale"><a href="/it/">Home</a><a href="/it/#properties">Alloggi</a><a href="/it/#contact">Contatti</a></nav><div class="header-tools"><nav class="lang-switcher" aria-label="Lingua"><a href="/" aria-label="ES — Lingua: Español" title="Español">ES</a><a href="/ca/" aria-label="CA — Lingua: Català" title="Català">CA</a><a href="/en/" aria-label="EN — Lingua: English" title="English">EN</a><a href="/fr/" aria-label="FR — Lingua: Français" title="Français">FR</a><a href="/it/" aria-current="page" aria-label="IT — Lingua: Italiano" title="Italiano">IT</a><a href="/de/" aria-label="DE — Lingua: Deutsch" title="Deutsch">DE</a><a href="/nl/" aria-label="NL — Lingua: Nederlands" title="Nederlands">NL</a><a href="/ru/" aria-label="RU — Lingua: Русский" title="Русский">RU</a></nav><button class="language-curtain-trigger" type="button" data-language-curtain-open aria-haspopup="dialog" aria-controls="language-curtain" aria-label="Cambia lingua: IT" title="Cambia lingua"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span>IT</span></button><button class="theme-toggle" type="button" data-theme-toggle data-label-dark="Attiva il tema scuro" data-label-light="Attiva il tema chiaro" aria-label="Attiva il tema scuro" title="Attiva il tema scuro"><svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg><svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button></div><a class="button button--secondary header-call" href="tel:+34619089643" aria-label="Telefono: Merce, +34 619 08 96 43">+34 619 08 96 43</a><dialog class="language-curtain" id="language-curtain" aria-labelledby="language-curtain-title" data-language-curtain><div class="language-curtain__content"><div class="language-curtain__header"><h2 class="language-curtain__title" id="language-curtain-title">Lingua</h2><form method="dialog" class="language-curtain__close-form"><button class="language-curtain__close" type="submit" aria-label="Chiudi il selettore della lingua"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></form></div><nav class="language-curtain__list" aria-label="Lingua"><a href="/" data-language-curtain-link><span>Español</span><span aria-hidden="true">ES</span></a><a href="/ca/" data-language-curtain-link><span>Català</span><span aria-hidden="true">CA</span></a><a href="/en/" data-language-curtain-link><span>English</span><span aria-hidden="true">EN</span></a><a href="/fr/" data-language-curtain-link><span>Français</span><span aria-hidden="true">FR</span></a><a href="/it/" aria-current="page" data-language-curtain-link><span>Italiano</span><span aria-hidden="true">IT</span></a><a href="/de/" data-language-curtain-link><span>Deutsch</span><span aria-hidden="true">DE</span></a><a href="/nl/" data-language-curtain-link><span>Nederlands</span><span aria-hidden="true">NL</span></a><a href="/ru/" data-language-curtain-link><span>Русский</span><span aria-hidden="true">RU</span></a></nav></div></dialog></header></div><main data-astro-transition-scope="astro-vvmeq654-4" id="main"><div class="site-shell"><section class="hero"><div class="hero-copy"><p class="eyebrow">Case vacanza</p><h1 class="hero-title">Tra mare e montagna, a modo tuo</h1><p class="hero-description">Tre alloggi di carattere tra il Mediterraneo della Costa Brava e i paesaggi della Cerdanya.</p><div class="hero-actions"><a class="button button--primary" href="/it/#properties">Scopri gli alloggi<span aria-hidden="true">↓</span></a><a class="phone-link" href="tel:+34619089643">+34 619 08 96 43</a></div><p class="hero-note">Costa Brava <span aria-hidden="true">·</span> Cerdanya</p></div><div class="hero-media"><img src="/images/villa-cala-del-rey-01.webp" alt="Vista sulla costa e spazi esterni di Villa Cala del Rey, Sa Riera" width="1125" height="750" fetchpriority="high" decoding="async"><span class="image-caption">Sa Riera, Begur</span></div></section><section class="section" id="properties" aria-labelledby="properties-title"><div class="section-intro"><div><p class="eyebrow">Case vacanza</p><h2 class="section-heading" id="properties-title">I nostri alloggi</h2></div><p>Scopri i dettagli di ogni alloggio.</p></div><div class="property-grid"><article class="property-card"><a class="property-image" href="/it/apartamento-playa-pals/" aria-label="Appartamento vicino alla spiaggia di Pals — Pals"><img data-astro-transition-scope="astro-qn7c7q6j-1" src="/images/apartamento-playa-pals-01.webp" alt="Accesso alla spiaggia, piscina condivisa e contesto costiero dell'alloggio a Pals" width="1200" height="900" loading="lazy" decoding="async"></a><div class="property-content"><p class="eyebrow">Pals</p><h3><a href="/it/apartamento-playa-pals/">Appartamento vicino alla spiaggia di Pals</a></h3><p>Appartamento con patio privato, piscine e giardino in comune, vista sul giardino e sul mare.</p><div class="meta-row" aria-label="I nostri alloggi"><span>4 ospiti</span><span>2 camere da letto</span><span>4 posti letto</span><span>1 bagno</span></div><a class="card-link" href="/it/apartamento-playa-pals/">Scopri i dettagli<span aria-hidden="true">↗</span></a></div></article><article class="property-card"><a class="property-image" href="/it/chalet-tartera-das/" aria-label="Chalet vacanze a Tartera, Das — Das, Cerdanya"><img data-astro-transition-scope="astro-qn7c7q6j-2" src="/images/chalet-tartera-das-01.webp" alt="Chalet e spazi esterni a Tartera, Das" width="1200" height="900" loading="lazy" decoding="async"></a><div class="property-content"><p class="eyebrow">Das, Cerdanya</p><h3><a href="/it/chalet-tartera-das/">Chalet vacanze a Tartera, Das</a></h3><p>Chalet con giardino privato di 4.000 m², vista sulle montagne, camino esterno e barbecue.</p><div class="meta-row" aria-label="I nostri alloggi"><span>10 ospiti</span><span>4 camere da letto</span><span>7 posti letto</span><span>3,5 bagni</span></div><a class="card-link" href="/it/chalet-tartera-das/">Scopri i dettagli<span aria-hidden="true">↗</span></a></div></article><article class="property-card"><a class="property-image" href="/it/villa-cala-del-rey/" aria-label="Villa Cala del Rey — Sa Riera, Begur"><img data-astro-transition-scope="astro-qn7c7q6j-3" src="/images/villa-cala-del-rey-01.webp" alt="Vista sulla costa e spazi esterni di Villa Cala del Rey, Sa Riera" width="1200" height="900" loading="lazy" decoding="async"></a><div class="property-content"><p class="eyebrow">Sa Riera, Begur</p><h3><a href="/it/villa-cala-del-rey/">Villa Cala del Rey</a></h3><p>Villa con piscina privata, giardino di 3.000 m², terrazze vista mare e barbecue.</p><div class="meta-row" aria-label="I nostri alloggi"><span>10 ospiti</span><span>5 camere da letto</span><span>6 posti letto</span><span>3 bagni</span></div><a class="card-link" href="/it/villa-cala-del-rey/">Scopri i dettagli<span aria-hidden="true">↗</span></a></div></article></div></section><section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="contact-panel"><div><p class="eyebrow">Telefono</p><h2 id="contact-title">Chiedi disponibilità</h2><p>Contattaci per conoscere le date disponibili.</p></div><a class="button button--primary" href="tel:+34619089643"><span>+34 619 08 96 43</span><span aria-hidden="true">↗</span></a></div></section></div></main><footer class="site-footer"><div class="site-shell footer-content"><div><a class="brand footer-brand" href="/it/">Estades Merce</a><p>Trova il tuo prossimo alloggio per le vacanze.</p></div><div><p class="footer-label">Navigazione</p><a href="/it/#properties">Alloggi</a></div><div><p class="footer-label">Contatti</p><a class="phone-link" href="tel:+34619089643">Merce · +34 619 08 96 43</a></div><p class="copyright">© 2026 Estades Merce</p></div></footer></body></html>

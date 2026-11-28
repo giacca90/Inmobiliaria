@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="es"><head><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CnDxeVtR.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.13"><meta name="description" content="Este chalet en Tartera, Das, tiene un jardín privado de 4.000 m², vistas a la montaña, chimenea exterior y barbacoa. Está cerca de Masella y La Molina."><meta name="theme-color" content="#f7f4ed"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="canonical" href="https://merce-estades.example/chalet-tartera-das/"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" hreflang="es" href="https://merce-estades.example/chalet-tartera-das/"><link rel="alternate" hreflang="ca" href="https://merce-estades.example/ca/chalet-tartera-das/"><link rel="alternate" hreflang="en" href="https://merce-estades.example/en/chalet-tartera-das/"><link rel="alternate" hreflang="fr" href="https://merce-estades.example/fr/chalet-tartera-das/"><link rel="alternate" hreflang="it" href="https://merce-estades.example/it/chalet-tartera-das/"><link rel="alternate" hreflang="de" href="https://merce-estades.example/de/chalet-tartera-das/"><link rel="alternate" hreflang="nl" href="https://merce-estades.example/nl/chalet-tartera-das/"><link rel="alternate" hreflang="ru" href="https://merce-estades.example/ru/chalet-tartera-das/"><link rel="alternate" hreflang="x-default" href="https://merce-estades.example/chalet-tartera-das/"><meta property="og:type" content="article"><meta property="og:site_name" content="Estades Merce"><meta property="og:title" content="Chalet vacacional en Tartera, Das — Das, Cerdanya | Estades Merce"><meta property="og:description" content="Este chalet en Tartera, Das, tiene un jardín privado de 4.000 m², vistas a la montaña, chimenea exterior y barbacoa. Está cerca de Masella y La Molina."><meta property="og:url" content="https://merce-estades.example/chalet-tartera-das/"><meta property="og:image" content="https://merce-estades.example/images/social-chalet-tartera-das.jpg"><meta property="og:image:secure_url" content="https://merce-estades.example/images/social-chalet-tartera-das.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Chalet y espacios exteriores en Tartera, Das"><meta property="og:locale" content="es_ES"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chalet vacacional en Tartera, Das — Das, Cerdanya | Estades Merce"><meta name="twitter:description" content="Este chalet en Tartera, Das, tiene un jardín privado de 4.000 m², vistas a la montaña, chimenea exterior y barbacoa. Está cerca de Masella y La Molina."><meta name="twitter:image" content="https://merce-estades.example/images/social-chalet-tartera-das.jpg"><meta name="twitter:image:alt" content="Chalet y espacios exteriores en Tartera, Das"><script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","name":"Chalet vacacional en Tartera, Das","description":"Chalet con jardín privado de 4.000 m², vistas a la montaña, chimenea exterior y barbacoa.","url":"https://merce-estades.example/chalet-tartera-das/","image":["https://merce-estades.example/images/chalet-tartera-das-01.webp","https://merce-estades.example/images/chalet-tartera-das-02.webp","https://merce-estades.example/images/chalet-tartera-das-03.webp","https://merce-estades.example/images/chalet-tartera-das-04.webp","https://merce-estades.example/images/chalet-tartera-das-05.webp","https://merce-estades.example/images/chalet-tartera-das-06.webp","https://merce-estades.example/images/chalet-tartera-das-07.webp","https://merce-estades.example/images/chalet-tartera-das-08.webp"],"telephone":"+34619089643","identifier":"HUTL-001214","address":{"@type":"PostalAddress","addressLocality":"Das, Cerdanya","addressCountry":"ES"},"occupancy":{"@type":"QuantitativeValue","maxValue":10}}</script><title>Chalet vacacional en Tartera, Das — Das, Cerdanya | Estades Merce</title><script>
+			(() => {
+				const storageKey = 'estades-merce-theme';
+				const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
+
+				const getSavedTheme = () => {
+					try {
+						const savedTheme = localStorage.getItem(storageKey);
+						return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null;
+					} catch (error) {
+						console.error('Unable to read the saved color theme.', error);
+						return null;
+					}
+				};
+
+				const applyTheme = (theme) => {
+					const root = document.documentElement;
+					root.dataset.theme = theme;
+					document.querySelector('meta[name="theme-color"]')?.setAttribute(
+						'content',
+						theme === 'dark' ? '#171e1b' : '#f7f4ed',
+					);
+
+					const toggle = document.querySelector('[data-theme-toggle]');
+					if (toggle) {
+						const label = theme === 'dark'
+							? toggle.dataset.labelLight
+							: toggle.dataset.labelDark;
+						if (label) {
+							toggle.setAttribute('aria-label', label);
+							toggle.title = label;
+						}
+					}
+				};
+
+				const applyPreferredTheme = () => {
+					applyTheme(getSavedTheme() ?? (systemPreference.matches ? 'dark' : 'light'));
+				};
+
+				applyPreferredTheme();
+				document.addEventListener('astro:after-swap', applyPreferredTheme);
+
+				document.addEventListener('click', (event) => {
+					if (!(event.target instanceof Element)) return;
+
+					const languageTrigger = event.target.closest('[data-language-curtain-open]');
+					if (languageTrigger) {
+						const curtain = document.querySelector('[data-language-curtain]');
+						if (curtain instanceof HTMLDialogElement && !curtain.open) curtain.showModal();
+						return;
+					}
+
+					const languageLink = event.target.closest('[data-language-curtain-link]');
+					if (languageLink) {
+						const curtain = document.querySelector('[data-language-curtain]');
+						if (curtain instanceof HTMLDialogElement && curtain.open) curtain.close();
+						return;
+					}
+
+					const curtain = event.target.closest('[data-language-curtain]');
+					if (curtain instanceof HTMLDialogElement && event.target === curtain) {
+						curtain.close();
+						return;
+					}
+
+					const toggle = event.target.closest('[data-theme-toggle]');
+					if (!toggle) return;
+
+					const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+					applyTheme(nextTheme);
+					try {
+						localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {
+						console.error('Unable to save the selected color theme.', error);
+					}
+				});
+
+				systemPreference.addEventListener('change', (event) => {
+					if (!getSavedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+				});
+			})();
+		</script><link rel="stylesheet" href="/_astro/SiteLayout.qVmlEmaW.css"><style>[data-astro-transition-scope="astro-t3ngskdl-1"] { view-transition-name: property-image-chalet-tartera-das; }@layer astro { ::view-transition-old(property-image-chalet-tartera-das) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(property-image-chalet-tartera-das) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(property-image-chalet-tartera-das) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(property-image-chalet-tartera-das) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-t3ngskdl-2"] { view-transition-name: astro-t3ngskdl-2; }@layer astro { ::view-transition-old(astro-t3ngskdl-2) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-t3ngskdl-2) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-t3ngskdl-2) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-t3ngskdl-2) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-t3ngskdl-3"] { view-transition-name: astro-t3ngskdl-3; }@layer astro { ::view-transition-old(astro-t3ngskdl-3) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-t3ngskdl-3) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-t3ngskdl-3) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-t3ngskdl-3) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-t3ngskdl-4"] { view-transition-name: astro-t3ngskdl-4; }@layer astro { ::view-transition-old(astro-t3ngskdl-4) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-t3ngskdl-4) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-t3ngskdl-4) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-t3ngskdl-4) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-4"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-4"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-t3ngskdl-5"] { view-transition-name: astro-t3ngskdl-5; }@layer astro { ::view-transition-old(astro-t3ngskdl-5) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-t3ngskdl-5) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-t3ngskdl-5) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-t3ngskdl-5) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-5"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-5"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-t3ngskdl-6"] { view-transition-name: astro-t3ngskdl-6; }@layer astro { ::view-transition-old(astro-t3ngskdl-6) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-t3ngskdl-6) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-t3ngskdl-6) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-t3ngskdl-6) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-6"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-6"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-6"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-6"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-6"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-t3ngskdl-7"] { view-transition-name: astro-t3ngskdl-7; }@layer astro { ::view-transition-old(astro-t3ngskdl-7) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-t3ngskdl-7) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-t3ngskdl-7) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-t3ngskdl-7) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-7"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-7"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-7"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-7"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-7"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-7"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-7"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-7"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-t3ngskdl-8"] { view-transition-name: astro-t3ngskdl-8; }@layer astro { ::view-transition-old(astro-t3ngskdl-8) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-t3ngskdl-8) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-t3ngskdl-8) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-t3ngskdl-8) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-8"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-8"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-8"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-8"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-t3ngskdl-8"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-t3ngskdl-8"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-t3ngskdl-8"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-t3ngskdl-8"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-vvmeq654-9"] { view-transition-name: astro-vvmeq654-9; }@layer astro { ::view-transition-old(astro-vvmeq654-9) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(astro-vvmeq654-9) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(astro-vvmeq654-9) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(astro-vvmeq654-9) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-vvmeq654-9"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-vvmeq654-9"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-vvmeq654-9"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-vvmeq654-9"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-vvmeq654-9"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-vvmeq654-9"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-vvmeq654-9"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-vvmeq654-9"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main">Saltar al contenido</a><div class="site-shell"><header class="topbar"><a class="brand" href="/" aria-label="Estades Merce — Inicio"><svg aria-hidden="true" viewBox="0 0 42 42"><path d="M5 34V20a16 16 0 0 1 32 0v14M13 34V21a8 8 0 0 1 16 0v13M2 34h38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4"></path></svg><span>Estades Merce</span></a><nav class="nav-links" aria-label="Navegación principal"><a href="/">Inicio</a><a href="/#properties">Alojamientos</a><a href="/#contact">Contacto</a></nav><div class="header-tools"><nav class="lang-switcher" aria-label="Idioma"><a href="/chalet-tartera-das/" aria-current="page" aria-label="ES — Idioma: Español" title="Español">ES</a><a href="/ca/chalet-tartera-das/" aria-label="CA — Idioma: Català" title="Català">CA</a><a href="/en/chalet-tartera-das/" aria-label="EN — Idioma: English" title="English">EN</a><a href="/fr/chalet-tartera-das/" aria-label="FR — Idioma: Français" title="Français">FR</a><a href="/it/chalet-tartera-das/" aria-label="IT — Idioma: Italiano" title="Italiano">IT</a><a href="/de/chalet-tartera-das/" aria-label="DE — Idioma: Deutsch" title="Deutsch">DE</a><a href="/nl/chalet-tartera-das/" aria-label="NL — Idioma: Nederlands" title="Nederlands">NL</a><a href="/ru/chalet-tartera-das/" aria-label="RU — Idioma: Русский" title="Русский">RU</a></nav><button class="language-curtain-trigger" type="button" data-language-curtain-open aria-haspopup="dialog" aria-controls="language-curtain" aria-label="Cambiar idioma: ES" title="Cambiar idioma"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span>ES</span></button><button class="theme-toggle" type="button" data-theme-toggle data-label-dark="Activar tema oscuro" data-label-light="Activar tema claro" aria-label="Activar tema oscuro" title="Activar tema oscuro"><svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg><svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></button></div><a class="button button--secondary header-call" href="tel:+34619089643" aria-label="Teléfono: Merce, +34 619 08 96 43">+34 619 08 96 43</a><dialog class="language-curtain" id="language-curtain" aria-labelledby="language-curtain-title" data-language-curtain><div class="language-curtain__content"><div class="language-curtain__header"><h2 class="language-curtain__title" id="language-curtain-title">Idioma</h2><form method="dialog" class="language-curtain__close-form"><button class="language-curtain__close" type="submit" aria-label="Cerrar selector de idioma"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></form></div><nav class="language-curtain__list" aria-label="Idioma"><a href="/chalet-tartera-das/" aria-current="page" data-language-curtain-link><span>Español</span><span aria-hidden="true">ES</span></a><a href="/ca/chalet-tartera-das/" data-language-curtain-link><span>Català</span><span aria-hidden="true">CA</span></a><a href="/en/chalet-tartera-das/" data-language-curtain-link><span>English</span><span aria-hidden="true">EN</span></a><a href="/fr/chalet-tartera-das/" data-language-curtain-link><span>Français</span><span aria-hidden="true">FR</span></a><a href="/it/chalet-tartera-das/" data-language-curtain-link><span>Italiano</span><span aria-hidden="true">IT</span></a><a href="/de/chalet-tartera-das/" data-language-curtain-link><span>Deutsch</span><span aria-hidden="true">DE</span></a><a href="/nl/chalet-tartera-das/" data-language-curtain-link><span>Nederlands</span><span aria-hidden="true">NL</span></a><a href="/ru/chalet-tartera-das/" data-language-curtain-link><span>Русский</span><span aria-hidden="true">RU</span></a></nav></div></dialog></header></div><main data-astro-transition-scope="astro-vvmeq654-9" id="main"><div class="site-shell"><a class="back-link" href="/#properties"><span aria-hidden="true">←</span> Volver a los alojamientos</a><header class="detail-hero"><p class="eyebrow">Das, Cerdanya</p><h1>Chalet vacacional en Tartera, Das</h1><p class="detail-intro">Este chalet en Tartera, Das, tiene un jardín privado de 4.000 m², vistas a la montaña, chimenea exterior y barbacoa. Está cerca de Masella y La Molina.</p></header><div class="detail-layout"><div class="detail-gallery" role="group" aria-label="Galería de imágenes"><figure><button class="detail-gallery__open" type="button" data-gallery-open data-gallery-index="0" aria-label="Abrir galería: Imagen 1"><img data-astro-transition-scope="astro-t3ngskdl-1" src="/images/chalet-tartera-das-01.webp" alt="Chalet y espacios exteriores en Tartera, Das" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"></button></figure><figure><button class="detail-gallery__open" type="button" data-gallery-open data-gallery-index="1" aria-label="Abrir galería: Imagen 2"><img data-astro-transition-scope="astro-t3ngskdl-2" src="/images/chalet-tartera-das-02.webp" alt="Chalet y espacios exteriores en Tartera, Das" width="1200" height="900" loading="lazy" fetchpriority="auto" decoding="async"></button></figure><figure><button class="detail-gallery__open" type="button" data-gallery-open data-gallery-index="2" aria-label="Abrir galería: Imagen 3"><img data-astro-transition-scope="astro-t3ngskdl-3" src="/images/chalet-tartera-das-03.webp" alt="Chalet y espacios exteriores en Tartera, Das" width="1200" height="900" loading="lazy" fetchpriority="auto" decoding="async"></button></figure><figure><button class="detail-gallery__open" type="button" data-gallery-open data-gallery-index="3" aria-label="Abrir galería: Imagen 4"><img data-astro-transition-scope="astro-t3ngskdl-4" src="/images/chalet-tartera-das-04.webp" alt="Chalet y espacios exteriores en Tartera, Das" width="1200" height="900" loading="lazy" fetchpriority="auto" decoding="async"></button></figure><figure><button class="detail-gallery__open" type="button" data-gallery-open data-gallery-index="4" aria-label="Abrir galería: Imagen 5"><img data-astro-transition-scope="astro-t3ngskdl-5" src="/images/chalet-tartera-das-05.webp" alt="Chalet y espacios exteriores en Tartera, Das" width="1200" height="900" loading="lazy" fetchpriority="auto" decoding="async"></button></figure><figure><button class="detail-gallery__open" type="button" data-gallery-open data-gallery-index="5" aria-label="Abrir galería: Imagen 6"><img data-astro-transition-scope="astro-t3ngskdl-6" src="/images/chalet-tartera-das-06.webp" alt="Chalet y espacios exteriores en Tartera, Das" width="1200" height="900" loading="lazy" fetchpriority="auto" decoding="async"></button></figure><figure><button class="detail-gallery__open" type="button" data-gallery-open data-gallery-index="6" aria-label="Abrir galería: Imagen 7"><img data-astro-transition-scope="astro-t3ngskdl-7" src="/images/chalet-tartera-das-07.webp" alt="Chalet y espacios exteriores en Tartera, Das" width="1200" height="900" loading="lazy" fetchpriority="auto" decoding="async"></button></figure><figure><button class="detail-gallery__open" type="button" data-gallery-open data-gallery-index="7" aria-label="Abrir galería: Imagen 8"><img data-astro-transition-scope="astro-t3ngskdl-8" src="/images/chalet-tartera-das-08.webp" alt="Chalet y espacios exteriores en Tartera, Das" width="1200" height="900" loading="lazy" fetchpriority="auto" decoding="async"></button></figure></div><aside class="detail-copy"><dl class="detail-facts"><div><dt>Huéspedes</dt><dd>10</dd></div><div><dt>Dormitorios</dt><dd>4</dd></div><div><dt>Camas</dt><dd>7</dd></div><div><dt>Baños</dt><dd>3,5</dd></div></dl><section class="property-about" aria-labelledby="property-about-title"><h2 id="property-about-title">Sobre el alojamiento</h2><p>Casa de estilo nórdico en una parcela privada de 4.000 m². Cuenta con cuatro habitaciones dobles, dos de ellas suites, una sala de juegos para los más pequeños y un salón amplio con chimenea. En el exterior hay mobiliario para descansar y una zona de barbacoa. Para llegar a las pistas de Masella y La Molina es imprescindible disponer de coche.</p></section><h2>Lo más destacado</h2><ul class="feature-list"><li>Jardín privado de 4.000 m²</li><li>Vistas a la montaña, chimenea exterior y barbacoa</li><li>Cerca de Masella y La Molina</li></ul><div class="contact-panel"><p class="eyebrow">Teléfono</p><h2>Consultar disponibilidad</h2><p>Pregunta por las fechas disponibles.</p><a class="button button--primary" href="tel:+34619089643" aria-label="Teléfono: Merce, +34 619 08 96 43">+34 619 08 96 43<span aria-hidden="true">↗</span></a></div><p class="registration"><strong>Número de registro:</strong> HUTL-001214</p><a class="listing-link" href="https://www.airbnb.es/rooms/17541319" target="_blank" rel="noopener noreferrer">Ver en Airbnb<span aria-hidden="true">↗</span></a></aside></div><dialog class="gallery-viewer" data-gallery-viewer aria-label="Galería de imágenes"><div class="gallery-viewer__toolbar"><p class="gallery-viewer__counter" aria-live="polite" aria-atomic="true" data-gallery-counter></p><button class="gallery-viewer__close" type="button" data-gallery-close aria-label="Cerrar galería"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div><div class="gallery-viewer__stage"><button class="gallery-viewer__control gallery-viewer__control--previous" type="button" data-gallery-previous aria-label="Imagen anterior"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg></button><img class="gallery-viewer__image" data-gallery-viewer-image alt=""><button class="gallery-viewer__control gallery-viewer__control--next" type="button" data-gallery-next aria-label="Imagen siguiente"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button></div></dialog><section class="location-section" aria-labelledby="property-map-title"><div class="location-copy"><p class="eyebrow">Ubicación</p><h2 id="property-map-title">Dónde estamos</h2><p>El mapa señala la zona aproximada.</p><a class="listing-link" href="https://www.google.com/maps/search/?api=1&amp;query=Tartera%2C+Das%2C+Girona%2C+Spain" target="_blank" rel="noopener noreferrer">Abrir en Google Maps<span aria-hidden="true">↗</span></a></div><div class="location-map"><iframe src="https://maps.google.com/maps?q=Tartera%2C+Das%2C+Girona%2C+Spain&amp;output=embed" title="Dónde estamos: Das, Cerdanya" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section></div></main><footer class="site-footer"><div class="site-shell footer-content"><div><a class="brand footer-brand" href="/">Estades Merce</a><p>Encuentra tu próximo alojamiento vacacional.</p></div><div><p class="footer-label">Navegación</p><a href="/#properties">Alojamientos</a></div><div><p class="footer-label">Contacto</p><a class="phone-link" href="tel:+34619089643">Merce · +34 619 08 96 43</a></div><p class="copyright">© 2026 Estades Merce</p></div></footer></body></html><script type="module">var e=0,t=[],n=null;function r(n){let r=n.querySelector(`[data-gallery-viewer-image]`),i=n.querySelector(`[data-gallery-counter]`),a=t[e];r&&i&&a&&(r.src=a.currentSrc||a.src,r.alt=a.alt,i.textContent=`${e+1} / ${t.length}`)}document.addEventListener(`click`,i=>{if(!(i.target instanceof Element))return;let a=document.querySelector(`[data-gallery-viewer]`);if(!a)return;let o=i.target.closest(`[data-gallery-open]`);if(o){t=Array.from(document.querySelectorAll(`.detail-gallery img`)),e=Number(o.dataset.galleryIndex),n=o,r(a),a.showModal(),a.querySelector(`[data-gallery-close]`)?.focus();return}if(i.target===a||i.target.closest(`[data-gallery-close]`)){a.close();return}let s=i.target.closest(`[data-gallery-previous]`)?-1:+!!i.target.closest(`[data-gallery-next]`);s!==0&&t.length>0&&(e=(e+s+t.length)%t.length,r(a))}),document.addEventListener(`keydown`,n=>{let i=document.querySelector(`[data-gallery-viewer]`);if(!i?.open)return;let a=n.key===`ArrowLeft`?-1:+(n.key===`ArrowRight`);a!==0&&t.length>0&&(n.preventDefault(),e=(e+a+t.length)%t.length,r(i))}),document.addEventListener(`close`,e=>{e.target instanceof HTMLDialogElement&&e.target.matches(`[data-gallery-viewer]`)&&(n?.focus(),n=null)},!0);</script>
