@@ -2,7 +2,7 @@
 import type { Locale } from '../data/content';
 import { languages, translations } from '../data/content';
 import { ClientRouter } from 'astro:transitions';
-import { localizedPath } from '../utils/routes';
+import { localizedPath, withBase } from '../utils/routes';
 import '../styles/global.css';
 
 interface Props {
@@ -27,7 +27,7 @@ const {
 const copy = translations[locale];
 const site = Astro.site ?? new URL('https://merce-estades.example');
 const canonical = new URL(localizedPath(locale, pageSlug), site).href;
-const imageUrl = new URL(image, site).href;
+const imageUrl = new URL(withBase(image), site).href;
 const localeCodes: Record<Locale, string> = {
 	es: 'es_ES',
 	ca: 'ca_ES',
@@ -52,11 +52,11 @@ const jsonLd = schemaData
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#f7f4ed" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
-		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+		<link rel="icon" type="image/x-icon" href={withBase('/favicon.ico')} sizes="32x32" />
+		<link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
 		<link rel="canonical" href={canonical} />
-		<link rel="sitemap" href="/sitemap-index.xml" />
+		<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
 		{languages.map((language) => (
 			<link
 				rel="alternate"

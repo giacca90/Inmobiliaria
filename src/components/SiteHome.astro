@@ -3,7 +3,7 @@ import type { Locale } from '../data/content';
 import { properties, translations } from '../data/content';
 import PropertyCard from './PropertyCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { localizedPath } from '../utils/routes';
+import { localizedPath, withBase } from '../utils/routes';
 
 interface Props {
 	locale: Locale;
@@ -20,12 +20,12 @@ const schemaData = {
 	name: 'Estades Merce',
 	url: canonical,
 	telephone: '+34619089643',
-	image: properties.map((property) => new URL(property.image, site).href),
+	image: properties.map((property) => new URL(withBase(property.image), site).href),
 	containsPlace: properties.map((property) => ({
 		'@type': 'VacationRental',
 		name: property.title[locale],
 		url: new URL(localizedPath(locale, property.slug), site).href,
-		image: new URL(property.image, site).href,
+		image: new URL(withBase(property.image), site).href,
 		address: {
 			'@type': 'PostalAddress',
 			addressLocality: property.location[locale],
@@ -64,7 +64,7 @@ const schemaData = {
 			</div>
 			<div class="hero-media">
 				<img
-					src={heroImage}
+					src={withBase(heroImage)}
 					alt={properties[2].imageAlt[locale]}
 					width="1125"
 					height="750"

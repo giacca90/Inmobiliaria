@@ -1,7 +1,7 @@
 ---
 import type { Locale, Property } from '../data/content';
 import { translations } from '../data/content';
-import { localizedPath } from '../utils/routes';
+import { localizedPath, withBase } from '../utils/routes';
 
 interface Props {
 	property: Property;
@@ -27,7 +27,7 @@ const facts = [
 		aria-label={`${property.title[locale]} — ${property.location[locale]}`}
 	>
 		<img
-			src={property.image}
+			src={withBase(property.image)}
 			alt={property.imageAlt[locale]}
 			width="1200"
 			height="900"

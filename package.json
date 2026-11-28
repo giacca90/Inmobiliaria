@@ -1,22 +1,35 @@
 {
-  "name": "inmobiliaria",
-  "type": "module",
-  "version": "0.0.1",
-  "engines": {
-    "node": ">=22.23.4"
-  },
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
-  },
-  "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
-  }
+	"name": "inmobiliaria",
+	"type": "module",
+	"version": "0.0.1",
+	"license": "MIT",
+	"author": {
+		"name": "Giacca90",
+		"email": "giacca90mobile@protonmail.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/giacca90/inmobiliaria.git"
+	},
+	"engines": {
+		"node": ">=22.23.4"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build && npm run license-report",
+		"preview": "astro preview",
+		"deploy": "BASE_PATH=/Inmobiliaria SITE_URL=https://giacca90.github.io astro build && gh-pages --dist dist --branch gh-pages --dest . --repo https://github.com/giacca90/Inmobiliaria.git --nojekyll",
+		"license-report": "license-checker --txt --out THIRD-PARTY-LICENSES.txt && sed -i \"s|$PWD|.|g\" THIRD-PARTY-LICENSES.txt",
+		"astro": "astro"
+	},
+	"dependencies": {
+		"@astrojs/sitemap": "^3.7.6",
+		"astro": "^7.4.13"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"gh-pages": "^6.3.0",
+		"typescript": "^6.0.3",
+		"license-checker": "^25.0.1"
+	}
 }

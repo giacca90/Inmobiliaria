@@ -2,7 +2,7 @@
 import type { Locale, Property } from '../data/content';
 import { translations } from '../data/content';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { localizedPath } from '../utils/routes';
+import { localizedPath, withBase } from '../utils/routes';
 
 interface Props {
 	property: Property;
@@ -37,7 +37,7 @@ const schemaData = {
 	name: property.title[locale],
 	description: property.description[locale],
 	url: canonical,
-	image: gallery.map((path) => new URL(path, site).href),
+	image: gallery.map((path) => new URL(withBase(path), site).href),
 	telephone: '+34619089643',
 	identifier: property.registration,
 	address: {
@@ -76,16 +76,24 @@ const schemaData = {
 			<div class="detail-gallery" role="group" aria-label={copy.gallery.label}>
 				{gallery.map((image, index) => (
 					<figure>
-						<img
-							src={image}
-							alt={property.imageAlt[locale]}
-							width="1200"
-							height="900"
-							transition:name={index === 0 ? `property-image-${property.slug}` : undefined}
-							loading={index === 0 ? 'eager' : 'lazy'}
-							fetchpriority={index === 0 ? 'high' : 'auto'}
-							decoding="async"
-						/>
+						<button
+							class="detail-gallery__open"
+							type="button"
+							data-gallery-open
+							data-gallery-index={index}
+							aria-label={`${copy.gallery.open}: ${copy.gallery.image} ${index + 1}`}
+						>
+							<img
+								src={withBase(image)}
+								alt={property.imageAlt[locale]}
+								width="1200"
+								height="900"
+								transition:name={index === 0 ? `property-image-${property.slug}` : undefined}
+								loading={index === 0 ? 'eager' : 'lazy'}
+								fetchpriority={index === 0 ? 'high' : 'auto'}
+								decoding="async"
+							/>
+						</button>
 					</figure>
 				))}
 			</div>
@@ -139,6 +147,45 @@ const schemaData = {
 			</aside>
 		</div>
 
+		<dialog class="gallery-viewer" data-gallery-viewer aria-label={copy.gallery.label}>
+			<div class="gallery-viewer__toolbar">
+				<p class="gallery-viewer__counter" aria-live="polite" aria-atomic="true" data-gallery-counter></p>
+				<button
+					class="gallery-viewer__close"
+					type="button"
+					data-gallery-close
+					aria-label={copy.gallery.close}
+				>
+					<svg aria-hidden="true" viewBox="0 0 24 24">
+						<path d="m6 6 12 12M18 6 6 18" />
+					</svg>
+				</button>
+			</div>
+			<div class="gallery-viewer__stage">
+				<button
+					class="gallery-viewer__control gallery-viewer__control--previous"
+					type="button"
+					data-gallery-previous
+					aria-label={copy.gallery.previous}
+				>
+					<svg aria-hidden="true" viewBox="0 0 24 24">
+						<path d="m15 18-6-6 6-6" />
+					</svg>
+				</button>
+				<img class="gallery-viewer__image" data-gallery-viewer-image alt="" />
+				<button
+					class="gallery-viewer__control gallery-viewer__control--next"
+					type="button"
+					data-gallery-next
+					aria-label={copy.gallery.next}
+				>
+					<svg aria-hidden="true" viewBox="0 0 24 24">
+						<path d="m9 18 6-6-6-6" />
+					</svg>
+				</button>
+			</div>
+		</dialog>
+
 		<section class="location-section" aria-labelledby="property-map-title">
 			<div class="location-copy">
 				<p class="eyebrow">{copy.sections.locationTitle}</p>
@@ -166,3 +213,74 @@ const schemaData = {
 		</section>
 	</div>
 </SiteLayout>
+
+<script>
+	let currentIndex = 0;
+	let currentImages: HTMLImageElement[] = [];
+	let opener: HTMLButtonElement | null = null;
+
+	function updateViewerImage(dialog: HTMLDialogElement) {
+		const image = dialog.querySelector<HTMLImageElement>('[data-gallery-viewer-image]');
+		const counter = dialog.querySelector<HTMLElement>('[data-gallery-counter]');
+		const currentImage = currentImages[currentIndex];
+		if (!image || !counter || !currentImage) return;
+
+		image.src = currentImage.currentSrc || currentImage.src;
+		image.alt = currentImage.alt;
+		counter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+	}
+
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+
+		const dialog = document.querySelector<HTMLDialogElement>('[data-gallery-viewer]');
+		if (!dialog) return;
+
+		const openButton = event.target.closest<HTMLButtonElement>('[data-gallery-open]');
+		if (openButton) {
+			currentImages = Array.from(document.querySelectorAll<HTMLImageElement>('.detail-gallery img'));
+			currentIndex = Number(openButton.dataset.galleryIndex);
+			opener = openButton;
+			updateViewerImage(dialog);
+			dialog.showModal();
+			dialog.querySelector<HTMLButtonElement>('[data-gallery-close]')?.focus();
+			return;
+		}
+
+		if (event.target === dialog) {
+			dialog.close();
+			return;
+		}
+
+		if (event.target.closest('[data-gallery-close]')) {
+			dialog.close();
+			return;
+		}
+
+		const direction = event.target.closest('[data-gallery-previous]')
+			? -1
+			: event.target.closest('[data-gallery-next]') ? 1 : 0;
+		if (direction !== 0 && currentImages.length > 0) {
+			currentIndex = (currentIndex + direction + currentImages.length) % currentImages.length;
+			updateViewerImage(dialog);
+		}
+	});
+
+	document.addEventListener('keydown', (event) => {
+		const dialog = document.querySelector<HTMLDialogElement>('[data-gallery-viewer]');
+		if (!dialog?.open) return;
+
+		const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+		if (direction !== 0 && currentImages.length > 0) {
+			event.preventDefault();
+			currentIndex = (currentIndex + direction + currentImages.length) % currentImages.length;
+			updateViewerImage(dialog);
+		}
+	});
+
+	document.addEventListener('close', (event) => {
+		if (!(event.target instanceof HTMLDialogElement) || !event.target.matches('[data-gallery-viewer]')) return;
+		opener?.focus();
+		opener = null;
+	}, true);
+</script>
