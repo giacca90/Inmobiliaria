@@ -1,0 +1,19 @@
+---
+import type { Locale } from '../../data/content';
+import { languages } from '../../data/content';
+import SiteHome from '../../components/SiteHome.astro';
+
+export function getStaticPaths() {
+	return languages
+		.filter(({ locale }) => locale !== 'es')
+		.map(({ locale }) => ({ params: { locale }, props: { locale } }));
+}
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<SiteHome locale={locale} />

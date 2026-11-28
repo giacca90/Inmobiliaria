@@ -1,0 +1,53 @@
+---
+import type { Locale, Property } from '../data/content';
+import { translations } from '../data/content';
+import { localizedPath } from '../utils/routes';
+
+interface Props {
+	property: Property;
+	locale: Locale;
+}
+
+const { property, locale } = Astro.props;
+const copy = translations[locale];
+const bathroomLabel =
+	property.capacity.bathrooms === 1 ? copy.facts.bathroomSingle : copy.facts.bathrooms;
+const facts = [
+	`${property.capacity.guests} ${copy.facts.guests.toLowerCase()}`,
+	`${property.capacity.bedrooms} ${copy.facts.bedrooms.toLowerCase()}`,
+	`${property.capacity.beds} ${copy.facts.beds.toLowerCase()}`,
+	`${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(property.capacity.bathrooms)} ${bathroomLabel.toLowerCase()}`,
+];
+---
+
+<article class="property-card">
+	<a
+		class="property-image"
+		href={localizedPath(locale, property.slug)}
+		aria-label={`${property.title[locale]} — ${property.location[locale]}`}
+	>
+		<img
+			src={property.image}
+			alt={property.imageAlt[locale]}
+			width="1200"
+			height="900"
+			transition:name={`property-image-${property.slug}`}
+			loading="lazy"
+			decoding="async"
+		/>
+	</a>
+	<div class="property-content">
+		<p class="eyebrow">{property.location[locale]}</p>
+		<h3>
+			<a href={localizedPath(locale, property.slug)}>{property.title[locale]}</a>
+		</h3>
+		<p>{property.description[locale]}</p>
+		<div class="meta-row" aria-label={copy.sections.propertiesTitle}>
+			{facts.map((fact) => <span>{fact}</span>)}
+		</div>
+		<a class="card-link" href={localizedPath(locale, property.slug)}>
+			{copy.detail.viewDetails}
+			<span aria-hidden="true">↗</span>
+		</a>
+	</div>
+</article>

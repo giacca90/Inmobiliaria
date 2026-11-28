@@ -1,0 +1,168 @@
+---
+import type { Locale, Property } from '../data/content';
+import { translations } from '../data/content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { localizedPath } from '../utils/routes';
+
+interface Props {
+	property: Property;
+	locale: Locale;
+}
+
+const { property, locale } = Astro.props;
+const copy = translations[locale];
+const gallery = property.gallery;
+const bathroomLabel =
+	property.capacity.bathrooms === 1 ? copy.facts.bathroomSingle : copy.facts.bathrooms;
+const facts = [
+	{ label: copy.facts.guests, value: property.capacity.guests },
+	{ label: copy.facts.bedrooms, value: property.capacity.bedrooms },
+	{ label: copy.facts.beds, value: property.capacity.beds },
+	{
+		label: bathroomLabel,
+		value: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(property.capacity.bathrooms),
+	},
+];
+const site = Astro.site ?? new URL('https://merce-estades.example');
+const canonical = new URL(localizedPath(locale, property.slug), site).href;
+const mapUrl = new URL('https://www.google.com/maps/search/');
+mapUrl.searchParams.set('api', '1');
+mapUrl.searchParams.set('query', property.mapQuery);
+const mapEmbedUrl = new URL('https://maps.google.com/maps');
+mapEmbedUrl.searchParams.set('q', property.mapQuery);
+mapEmbedUrl.searchParams.set('output', 'embed');
+const schemaData = {
+	'@context': 'https://schema.org',
+	'@type': 'VacationRental',
+	name: property.title[locale],
+	description: property.description[locale],
+	url: canonical,
+	image: gallery.map((path) => new URL(path, site).href),
+	telephone: '+34619089643',
+	identifier: property.registration,
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: property.location[locale],
+		addressCountry: 'ES',
+	},
+	occupancy: {
+		'@type': 'QuantitativeValue',
+		maxValue: property.capacity.guests,
+	},
+};
+---
+
+<SiteLayout
+	locale={locale}
+	title={`${property.title[locale]} — ${property.location[locale]} | Estades Merce`}
+	description={property.intro[locale]}
+	pageSlug={property.slug}
+	image={`/images/social-${property.slug}.jpg`}
+	imageAlt={property.imageAlt[locale]}
+	schemaData={schemaData}
+>
+	<div class="site-shell">
+		<a class="back-link" href={`${localizedPath(locale)}#properties`}>
+			<span aria-hidden="true">←</span> {copy.detail.backToProperties}
+		</a>
+
+		<header class="detail-hero">
+			<p class="eyebrow">{property.location[locale]}</p>
+			<h1>{property.title[locale]}</h1>
+			<p class="detail-intro">{property.intro[locale]}</p>
+		</header>
+
+		<div class="detail-layout">
+			<div class="detail-gallery" role="group" aria-label={copy.gallery.label}>
+				{gallery.map((image, index) => (
+					<figure>
+						<img
+							src={image}
+							alt={property.imageAlt[locale]}
+							width="1200"
+							height="900"
+							transition:name={index === 0 ? `property-image-${property.slug}` : undefined}
+							loading={index === 0 ? 'eager' : 'lazy'}
+							fetchpriority={index === 0 ? 'high' : 'auto'}
+							decoding="async"
+						/>
+					</figure>
+				))}
+			</div>
+
+			<aside class="detail-copy">
+				<dl class="detail-facts">
+					{facts.map((fact) => (
+						<div>
+							<dt>{fact.label}</dt>
+							<dd>{fact.value}</dd>
+						</div>
+					))}
+				</dl>
+
+				<section class="property-about" aria-labelledby="property-about-title">
+					<h2 id="property-about-title">{copy.sections.aboutTitle}</h2>
+					<p>{property.about[locale]}</p>
+				</section>
+
+				<h2>{copy.sections.highlightsTitle}</h2>
+				<ul class="feature-list">
+					{property.highlights[locale].map((highlight) => <li>{highlight}</li>)}
+				</ul>
+
+				<div class="contact-panel">
+					<p class="eyebrow">{copy.contact.phoneLabel}</p>
+					<h2>{copy.contact.cta}</h2>
+					<p>{copy.contact.availability}</p>
+					<a
+						class="button button--primary"
+						href="tel:+34619089643"
+						aria-label={`${copy.contact.phoneLabel}: Merce, +34 619 08 96 43`}
+					>
+						+34 619 08 96 43
+						<span aria-hidden="true">↗</span>
+					</a>
+				</div>
+
+				<p class="registration">
+					<strong>{copy.detail.registration}:</strong> {property.registration}
+				</p>
+				<a
+					class="listing-link"
+					href={property.airbnbUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{copy.detail.viewOnAirbnb}
+					<span aria-hidden="true">↗</span>
+				</a>
+			</aside>
+		</div>
+
+		<section class="location-section" aria-labelledby="property-map-title">
+			<div class="location-copy">
+				<p class="eyebrow">{copy.sections.locationTitle}</p>
+				<h2 id="property-map-title">{copy.sections.mapTitle}</h2>
+				<p>{copy.sections.mapApproximate}</p>
+				<a
+					class="listing-link"
+					href={mapUrl.href}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{copy.sections.openMap}
+					<span aria-hidden="true">↗</span>
+				</a>
+			</div>
+			<div class="location-map">
+				<iframe
+					src={mapEmbedUrl.href}
+					title={`${copy.sections.mapTitle}: ${property.location[locale]}`}
+					loading="lazy"
+					referrerpolicy="no-referrer-when-downgrade"
+					allowfullscreen
+				></iframe>
+			</div>
+		</section>
+	</div>
+</SiteLayout>

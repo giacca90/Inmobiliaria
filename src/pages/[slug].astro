@@ -1,0 +1,20 @@
+---
+import type {Property} from '../data/content';
+import {properties} from '../data/content';
+import PropertyDetail from '../components/PropertyDetail.astro';
+
+export function getStaticPaths() {
+	return properties.map((property) => ({
+		params: {slug: property.slug},
+		props: {property},
+	}));
+}
+
+interface Props {
+	property: Property;
+}
+
+const {property} = Astro.props;
+---
+
+<PropertyDetail locale="es" property={property} />

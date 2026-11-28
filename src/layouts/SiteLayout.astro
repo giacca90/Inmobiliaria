@@ -1,0 +1,314 @@
+---
+import type { Locale } from '../data/content';
+import { languages, translations } from '../data/content';
+import { ClientRouter } from 'astro:transitions';
+import { localizedPath } from '../utils/routes';
+import '../styles/global.css';
+
+interface Props {
+	locale: Locale;
+	title: string;
+	description: string;
+	pageSlug?: string;
+	image?: string;
+	imageAlt?: string;
+	schemaData?: Record<string, unknown>;
+}
+
+const {
+	locale,
+	title,
+	description,
+	pageSlug = '',
+	image = '/images/social-agency.jpg',
+	imageAlt = 'Estades Merce holiday rentals on the Costa Brava and in Cerdanya',
+	schemaData,
+} = Astro.props;
+const copy = translations[locale];
+const site = Astro.site ?? new URL('https://merce-estades.example');
+const canonical = new URL(localizedPath(locale, pageSlug), site).href;
+const imageUrl = new URL(image, site).href;
+const localeCodes: Record<Locale, string> = {
+	es: 'es_ES',
+	ca: 'ca_ES',
+	en: 'en_GB',
+	fr: 'fr_FR',
+	it: 'it_IT',
+	de: 'de_DE',
+	nl: 'nl_NL',
+	ru: 'ru_RU',
+};
+const jsonLd = schemaData
+	? JSON.stringify(schemaData).replace(/</g, '\\u003c')
+	: undefined;
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<ClientRouter />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#f7f4ed" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="canonical" href={canonical} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		{languages.map((language) => (
+			<link
+				rel="alternate"
+				hreflang={language.locale}
+				href={new URL(localizedPath(language.locale, pageSlug), site).href}
+			/>
+		))}
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href={new URL(localizedPath('es', pageSlug), site).href}
+		/>
+		<meta property="og:type" content={pageSlug ? 'article' : 'website'} />
+		<meta property="og:site_name" content="Estades Merce" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={imageUrl} />
+		<meta property="og:image:secure_url" content={imageUrl} />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={imageAlt} />
+		<meta property="og:locale" content={localeCodes[locale]} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+		<meta name="twitter:image:alt" content={imageAlt} />
+		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+		<title>{title}</title>
+		<script is:inline>
+			(() => {
+				const storageKey = 'estades-merce-theme';
+				const systemPreference = window.matchMedia('(prefers-color-scheme: dark)');
+
+				const getSavedTheme = () => {
+					try {
+						const savedTheme = localStorage.getItem(storageKey);
+						return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null;
+					} catch (error) {
+						console.error('Unable to read the saved color theme.', error);
+						return null;
+					}
+				};
+
+				const applyTheme = (theme) => {
+					const root = document.documentElement;
+					root.dataset.theme = theme;
+					document.querySelector('meta[name="theme-color"]')?.setAttribute(
+						'content',
+						theme === 'dark' ? '#171e1b' : '#f7f4ed',
+					);
+
+					const toggle = document.querySelector('[data-theme-toggle]');
+					if (toggle) {
+						const label = theme === 'dark'
+							? toggle.dataset.labelLight
+							: toggle.dataset.labelDark;
+						if (label) {
+							toggle.setAttribute('aria-label', label);
+							toggle.title = label;
+						}
+					}
+				};
+
+				const applyPreferredTheme = () => {
+					applyTheme(getSavedTheme() ?? (systemPreference.matches ? 'dark' : 'light'));
+				};
+
+				applyPreferredTheme();
+				document.addEventListener('astro:after-swap', applyPreferredTheme);
+
+				document.addEventListener('click', (event) => {
+					if (!(event.target instanceof Element)) return;
+
+					const languageTrigger = event.target.closest('[data-language-curtain-open]');
+					if (languageTrigger) {
+						const curtain = document.querySelector('[data-language-curtain]');
+						if (curtain instanceof HTMLDialogElement && !curtain.open) curtain.showModal();
+						return;
+					}
+
+					const languageLink = event.target.closest('[data-language-curtain-link]');
+					if (languageLink) {
+						const curtain = document.querySelector('[data-language-curtain]');
+						if (curtain instanceof HTMLDialogElement && curtain.open) curtain.close();
+						return;
+					}
+
+					const curtain = event.target.closest('[data-language-curtain]');
+					if (curtain instanceof HTMLDialogElement && event.target === curtain) {
+						curtain.close();
+						return;
+					}
+
+					const toggle = event.target.closest('[data-theme-toggle]');
+					if (!toggle) return;
+
+					const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+					applyTheme(nextTheme);
+					try {
+						localStorage.setItem(storageKey, nextTheme);
+					} catch (error) {
+						console.error('Unable to save the selected color theme.', error);
+					}
+				});
+
+				systemPreference.addEventListener('change', (event) => {
+					if (!getSavedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+				});
+			})();
+		</script>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">{copy.header.skipToContent}</a>
+		<div class="site-shell">
+			<header class="topbar">
+				<a
+					class="brand"
+					href={localizedPath(locale)}
+					aria-label={`Estades Merce — ${copy.header.home}`}
+				>
+					<svg aria-hidden="true" viewBox="0 0 42 42">
+						<path
+							d="M5 34V20a16 16 0 0 1 32 0v14M13 34V21a8 8 0 0 1 16 0v13M2 34h38"
+							fill="none"
+							stroke="currentColor"
+							stroke-linecap="round"
+							stroke-width="2.4"
+						/>
+					</svg>
+					<span>Estades Merce</span>
+				</a>
+				<nav class="nav-links" aria-label={copy.header.navigation}>
+					<a href={localizedPath(locale)}>{copy.header.home}</a>
+					<a href={`${localizedPath(locale)}#properties`}>{copy.header.properties}</a>
+					<a href={`${localizedPath(locale)}#contact`}>{copy.header.contact}</a>
+				</nav>
+				<div class="header-tools">
+					<nav class="lang-switcher" aria-label={copy.header.language}>
+						{languages.map((language) => (
+							<a
+								href={localizedPath(language.locale, pageSlug)}
+								aria-current={language.locale === locale ? 'page' : undefined}
+								aria-label={`${language.locale.toUpperCase()} — ${copy.header.language}: ${language.name}`}
+								title={language.name}
+							>
+								{language.locale.toUpperCase()}
+							</a>
+						))}
+					</nav>
+					<button
+						class="language-curtain-trigger"
+						type="button"
+						data-language-curtain-open
+						aria-haspopup="dialog"
+						aria-controls="language-curtain"
+						aria-label={`${copy.header.openLanguageCurtain}: ${locale.toUpperCase()}`}
+						title={copy.header.openLanguageCurtain}
+					>
+						<svg aria-hidden="true" viewBox="0 0 24 24">
+							<circle cx="12" cy="12" r="9" />
+							<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+						</svg>
+						<span>{locale.toUpperCase()}</span>
+					</button>
+					<button
+						class="theme-toggle"
+						type="button"
+						data-theme-toggle
+						data-label-dark={copy.header.switchToDark}
+						data-label-light={copy.header.switchToLight}
+						aria-label={copy.header.switchToDark}
+						title={copy.header.switchToDark}
+					>
+						<svg class="theme-toggle__moon" aria-hidden="true" viewBox="0 0 24 24">
+							<path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z" />
+						</svg>
+						<svg class="theme-toggle__sun" aria-hidden="true" viewBox="0 0 24 24">
+							<circle cx="12" cy="12" r="4" />
+							<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+						</svg>
+					</button>
+				</div>
+				<a
+					class="button button--secondary header-call"
+					href="tel:+34619089643"
+					aria-label={`${copy.contact.phoneLabel}: Merce, +34 619 08 96 43`}
+				>
+					+34 619 08 96 43
+				</a>
+				<dialog
+					class="language-curtain"
+					id="language-curtain"
+					aria-labelledby="language-curtain-title"
+					data-language-curtain
+				>
+					<div class="language-curtain__content">
+						<div class="language-curtain__header">
+							<h2 class="language-curtain__title" id="language-curtain-title">
+								{copy.header.language}
+							</h2>
+							<form method="dialog" class="language-curtain__close-form">
+								<button
+									class="language-curtain__close"
+									type="submit"
+									aria-label={copy.header.closeLanguageCurtain}
+								>
+									<svg aria-hidden="true" viewBox="0 0 24 24">
+										<path d="m6 6 12 12M18 6 6 18" />
+									</svg>
+								</button>
+							</form>
+						</div>
+						<nav class="language-curtain__list" aria-label={copy.header.language}>
+							{languages.map((language) => (
+								<a
+									href={localizedPath(language.locale, pageSlug)}
+									aria-current={language.locale === locale ? 'page' : undefined}
+									data-language-curtain-link
+								>
+									<span>{language.name}</span>
+									<span aria-hidden="true">{language.locale.toUpperCase()}</span>
+								</a>
+							))}
+						</nav>
+					</div>
+				</dialog>
+			</header>
+		</div>
+
+		<main id="main" transition:animate="fade">
+			<slot />
+		</main>
+
+		<footer class="site-footer">
+			<div class="site-shell footer-content">
+				<div>
+					<a class="brand footer-brand" href={localizedPath(locale)}>Estades Merce</a>
+					<p>{copy.footer.description}</p>
+				</div>
+				<div>
+					<p class="footer-label">{copy.footer.navigation}</p>
+					<a href={`${localizedPath(locale)}#properties`}>{copy.header.properties}</a>
+				</div>
+				<div>
+					<p class="footer-label">{copy.footer.contact}</p>
+					<a class="phone-link" href="tel:+34619089643">Merce · +34 619 08 96 43</a>
+				</div>
+				<p class="copyright">© {new Date().getFullYear()} Estades Merce</p>
+			</div>
+		</footer>
+	</body>
+</html>

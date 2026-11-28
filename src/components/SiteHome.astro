@@ -1,0 +1,107 @@
+---
+import type { Locale } from '../data/content';
+import { properties, translations } from '../data/content';
+import PropertyCard from './PropertyCard.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { localizedPath } from '../utils/routes';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = translations[locale];
+const heroImage = '/images/villa-cala-del-rey-01.webp';
+const site = Astro.site ?? new URL('https://merce-estades.example');
+const canonical = new URL(localizedPath(locale), site).href;
+const schemaData = {
+	'@context': 'https://schema.org',
+	'@type': 'LodgingBusiness',
+	name: 'Estades Merce',
+	url: canonical,
+	telephone: '+34619089643',
+	image: properties.map((property) => new URL(property.image, site).href),
+	containsPlace: properties.map((property) => ({
+		'@type': 'VacationRental',
+		name: property.title[locale],
+		url: new URL(localizedPath(locale, property.slug), site).href,
+		image: new URL(property.image, site).href,
+		address: {
+			'@type': 'PostalAddress',
+			addressLocality: property.location[locale],
+			addressCountry: 'ES',
+		},
+		occupancy: {
+			'@type': 'QuantitativeValue',
+			maxValue: property.capacity.guests,
+		},
+	})),
+};
+---
+
+<SiteLayout
+	locale={locale}
+	title={`${copy.hero.title} | Estades Merce`}
+	description={copy.hero.description}
+	image="/images/social-agency.jpg"
+	imageAlt={properties[2].imageAlt[locale]}
+	schemaData={schemaData}
+>
+	<div class="site-shell">
+		<section class="hero">
+			<div class="hero-copy">
+				<p class="eyebrow">{copy.hero.eyebrow}</p>
+				<h1 class="hero-title">{copy.hero.title}</h1>
+				<p class="hero-description">{copy.hero.description}</p>
+				<div class="hero-actions">
+					<a class="button button--primary" href={`${localizedPath(locale)}#properties`}>
+						{copy.hero.cta}
+						<span aria-hidden="true">↓</span>
+					</a>
+					<a class="phone-link" href="tel:+34619089643">+34 619 08 96 43</a>
+				</div>
+				<p class="hero-note">Costa Brava <span aria-hidden="true">·</span> Cerdanya</p>
+			</div>
+			<div class="hero-media">
+				<img
+					src={heroImage}
+					alt={properties[2].imageAlt[locale]}
+					width="1125"
+					height="750"
+					fetchpriority="high"
+					decoding="async"
+				/>
+				<span class="image-caption">{properties[2].location[locale]}</span>
+			</div>
+		</section>
+
+		<section class="section" id="properties" aria-labelledby="properties-title">
+			<div class="section-intro">
+				<div>
+					<p class="eyebrow">{copy.hero.eyebrow}</p>
+					<h2 class="section-heading" id="properties-title">
+						{copy.sections.propertiesTitle}
+					</h2>
+				</div>
+				<p>{copy.sections.propertiesDescription}</p>
+			</div>
+			<div class="property-grid">
+				{properties.map((property) => <PropertyCard property={property} locale={locale} />)}
+			</div>
+		</section>
+
+		<section class="contact-section" id="contact" aria-labelledby="contact-title">
+			<div class="contact-panel">
+				<div>
+					<p class="eyebrow">{copy.contact.phoneLabel}</p>
+					<h2 id="contact-title">{copy.contact.cta}</h2>
+					<p>{copy.contact.availability}</p>
+				</div>
+				<a class="button button--primary" href="tel:+34619089643">
+					<span>+34 619 08 96 43</span>
+					<span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</section>
+	</div>
+</SiteLayout>
